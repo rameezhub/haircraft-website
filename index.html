@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HairCraft Salon – Crafting Confidence Through Style | Mapusa, Goa</title>
+<meta name="description" content="HairCraft Salon by Faiz Shaikh – Premium hair grooming salon in Mapusa, Goa. Expert haircuts, beard styling, hair treatments and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dark: #9A7A2E;
+  --black: #0A0A0A;
+  --dark: #111111;
+  --dark2: #1A1A1A;
+  --dark3: #232323;
+  --white: #FAFAF8;
+  --cream: #F5F0E8;
+  --text-muted: #888880;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(201,168,76,0.2);
+  --transition: 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--dark);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom Cursor */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.15s ease;
+  transform: translate(-50%, -50%);
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--gold-light);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99998;
+  transition: all 0.25s ease;
+  transform: translate(-50%, -50%);
+  opacity: 0.6;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(20px);
+  padding: 14px 32px;
+  border-bottom: 1px solid var(--glass-border);
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+.logo span { color: var(--white); }
+.nav-links {
+  display: flex; gap: 32px; list-style: none;
+}
+.nav-links a {
+  color: rgba(250,250,248,0.7);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -3px; left: 0; right: 0;
+  height: 1px; background: var(--gold);
+  transform: scaleX(0); transition: transform 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-book {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--black) !important;
+  padding: 10px 22px !important;
+  border-radius: 2px;
+  font-weight: 600 !important;
+}
+.nav-book::after { display: none !important; }
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none;
+}
+.hamburger span {
+  width: 24px; height: 1.5px;
+  background: var(--gold);
+  transition: var(--transition);
+  display: block;
+}
+.mobile-menu {
+  display: none;
+  position: fixed; inset: 0;
+  background: var(--dark);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 40px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; color: var(--white);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-close {
+  position: absolute; top: 24px; right: 28px;
+  background: none; border: none;
+  color: var(--gold); font-size: 28px; cursor: pointer;
+}
+
+/* HERO */
+#home {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #0A0A0A 0%, #1a1208 50%, #0A0A0A 100%);
+}
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse 60% 60% at 70% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 20% 70%, rgba(201,168,76,0.05) 0%, transparent 50%);
+}
+.hero-grain {
+  position: absolute; inset: 0;
+  opacity: 0.04;
+  background-image: url("c:\Users\ramee\Downloads\WhatsApp Image 2026-04-03 at 15.00.07 (2).jpeg");
+  background-size: 256px;
+}
+.hero-images {
+  position: absolute; inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0; opacity: 0.18;
+}
+.hero-img-panel {
+  overflow: hidden;
+}
+.hero-img-panel img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: sepia(30%) saturate(0.8);
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(10,10,10,0.95) 40%, rgba(10,10,10,0.7) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 700px;
+  padding: 0 32px;
+  text-align: center;
+}
+.hero-badge {
+  display: inline-block;
+  border: 1px solid var(--glass-border);
+  padding: 6px 20px;
+  border-radius: 100px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+  background: rgba(201,168,76,0.05);
+  backdrop-filter: blur(10px);
+  animation: fadeUp 1s ease both;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 8vw, 80px);
+  line-height: 1.1;
+  margin-bottom: 24px;
+  animation: fadeUp 1s 0.2s ease both;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-sub {
+  font-size: 15px;
+  color: rgba(250,250,248,0.6);
+  line-height: 1.8;
+  margin-bottom: 48px;
+  font-weight: 300;
+  animation: fadeUp 1s 0.4s ease both;
+}
+.hero-ctas {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 1s 0.6s ease both;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--black);
+  padding: 15px 36px;
+  border: none; border-radius: 2px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; text-decoration: none;
+  transition: var(--transition);
+  display: inline-block;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(201,168,76,0.4);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  padding: 14px 36px;
+  border: 1px solid rgba(250,250,248,0.3);
+  border-radius: 2px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; text-decoration: none;
+  transition: var(--transition);
+  display: inline-block;
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px; color: var(--text-muted);
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  animation: fadeUp 1s 1s ease both;
+}
+.scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  animation: scrollAnim 2s infinite;
+}
+@keyframes scrollAnim {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SECTIONS */
+section { padding: 100px 32px; }
+.section-label {
+  font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label::before, .section-label::after {
+  content: ''; flex: 0 0 40px; height: 1px; background: var(--gold-dark);
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.2; margin-bottom: 20px;
+}
+.section-sub {
+  color: var(--text-muted); font-size: 15px;
+  line-height: 1.8; font-weight: 300;
+  max-width: 560px;
+}
+.text-gold { color: var(--gold); }
+.text-center { text-align: center; }
+.text-center .section-label { justify-content: center; }
+.text-center .section-sub { margin: 0 auto; }
+
+/* ABOUT STRIP */
+#about-strip {
+  background: var(--dark2);
+  padding: 80px 32px;
+}
+.about-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.about-images {
+  position: relative; height: 560px;
+}
+.about-img-main {
+  position: absolute; top: 0; left: 0;
+  width: 72%; height: 80%;
+  object-fit: cover; border-radius: 2px;
+  filter: sepia(10%) brightness(0.9);
+}
+.about-img-sec {
+  position: absolute; bottom: 0; right: 0;
+  width: 52%; height: 55%;
+  object-fit: cover; border-radius: 2px;
+  filter: sepia(10%) brightness(0.9);
+  border: 4px solid var(--dark2);
+}
+.about-badge {
+  position: absolute; top: 50%; left: 56%;
+  transform: translate(-50%, -50%);
+  background: var(--gold);
+  color: var(--black);
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-weight: 700; text-align: center;
+  font-size: 13px; line-height: 1.3;
+  z-index: 2;
+}
+.about-badge big { font-size: 32px; font-family: 'Playfair Display', serif; }
+.about-text .section-label { justify-content: flex-start; }
+.about-text .section-label::before { display: none; }
+.about-stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 48px;
+}
+.stat {
+  border-left: 2px solid var(--gold-dark);
+  padding-left: 20px;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; color: var(--gold); line-height: 1;
+}
+.stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; letter-spacing: 1px; }
+
+/* SERVICES */
+#services { background: var(--dark); }
+.services-inner { max-width: 1200px; margin: 0 auto; }
+.services-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  justify-content: center; margin: 48px 0 56px;
+}
+.tab-btn {
+  padding: 10px 24px;
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--text-muted);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; border-radius: 2px;
+  transition: var(--transition);
+}
+.tab-btn.active, .tab-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+.service-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  padding: 36px 28px;
+  transition: var(--transition);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0); transition: var(--transition);
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201,168,76,0.4);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.service-icon {
+  width: 48px; height: 48px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+  font-size: 20px;
+}
+.service-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; margin-bottom: 8px;
+}
+.service-desc {
+  font-size: 13px; color: var(--text-muted);
+  line-height: 1.7; margin-bottom: 20px;
+}
+.service-meta {
+  display: flex; justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.service-price { color: var(--gold); font-weight: 600; font-size: 18px; }
+.service-duration { font-size: 12px; color: var(--text-muted); letter-spacing: 1px; }
+
+/* BOOKING */
+#booking { background: var(--dark2); }
+.booking-inner {
+  max-width: 760px; margin: 0 auto;
+}
+.booking-form {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  padding: 48px;
+  backdrop-filter: blur(20px);
+  margin-top: 48px;
+}
+.booking-steps {
+  display: flex; gap: 0;
+  margin-bottom: 48px;
+  position: relative;
+}
+.booking-steps::before {
+  content: '';
+  position: absolute; top: 20px; left: 20px; right: 20px;
+  height: 1px; background: rgba(201,168,76,0.2);
+}
+.step {
+  flex: 1; text-align: center; position: relative; z-index: 1;
+}
+.step-num {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 8px;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+.step.active .step-num {
+  background: var(--gold); color: var(--black); border-color: var(--gold);
+}
+.step.done .step-num {
+  background: var(--gold-dark); color: var(--white); border-color: var(--gold-dark);
+}
+.step-label { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; }
+.booking-panel { display: none; }
+.booking-panel.active { display: block; }
+.form-group { margin-bottom: 24px; }
+.form-label {
+  display: block; font-size: 12px;
+  color: var(--text-muted); letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.form-control {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 2px;
+  padding: 14px 18px;
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  transition: var(--transition);
+  outline: none;
+}
+.form-control:focus { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+.form-control option { background: var(--dark); }
+.staff-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.staff-card {
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 4px; padding: 20px 12px;
+  text-align: center; cursor: pointer;
+  transition: var(--transition);
+}
+.staff-card:hover, .staff-card.selected {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.06);
+}
+.staff-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin: 0 auto 12px;
+}
+.staff-name { font-size: 13px; font-weight: 500; }
+.staff-role { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+.slots-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  margin-top: 16px;
+}
+.slot {
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 2px; padding: 10px;
+  text-align: center; font-size: 13px;
+  cursor: pointer; transition: var(--transition);
+}
+.slot:hover, .slot.selected {
+  border-color: var(--gold); background: rgba(201,168,76,0.1);
+  color: var(--gold);
+}
+.slot.unavailable { opacity: 0.3; cursor: not-allowed; }
+.booking-nav {
+  display: flex; gap: 12px; margin-top: 32px;
+}
+.whatsapp-btn {
+  display: flex; align-items: center; gap: 12px;
+  background: #25D366; color: #fff;
+  padding: 16px 32px; border-radius: 2px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px; font-weight: 600;
+  text-decoration: none; border: none;
+  cursor: pointer; transition: var(--transition);
+  width: 100%; justify-content: center; margin-top: 16px;
+}
+.whatsapp-btn:hover { background: #1ebe5d; transform: translateY(-2px); }
+.confirmation {
+  text-align: center; padding: 20px;
+}
+.confirmation .check {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.1);
+  border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; margin: 0 auto 24px;
+}
+
+/* GALLERY */
+#gallery { background: var(--dark3); }
+.gallery-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+  gap: 16px;
+  margin-top: 56px;
+}
+.gallery-item {
+  overflow: hidden; border-radius: 2px;
+  position: relative; cursor: pointer;
+}
+.gallery-item:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.gallery-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  filter: brightness(0.85);
+}
+.gallery-item:hover img {
+  transform: scale(1.05); filter: brightness(1);
+}
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+  opacity: 0; transition: var(--transition);
+  display: flex; align-items: flex-end; padding: 24px;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay span {
+  font-size: 13px; color: var(--white); letter-spacing: 1px;
+}
+/* Lightbox */
+.lightbox {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 9999;
+  align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 90vw; max-height: 90vh;
+  object-fit: contain; border-radius: 2px;
+}
+.lightbox-close {
+  position: absolute; top: 24px; right: 28px;
+  background: none; border: none;
+  color: var(--white); font-size: 32px; cursor: pointer;
+}
+
+/* TESTIMONIALS */
+#testimonials { background: var(--dark2); overflow: hidden; }
+.testimonials-track-wrapper {
+  position: relative; margin-top: 56px;
+  overflow: hidden;
+}
+.testimonials-track {
+  display: flex; gap: 24px;
+  animation: scrollTrack 40s linear infinite;
+  width: max-content;
+}
+.testimonials-track:hover { animation-play-state: paused; }
+@keyframes scrollTrack {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.testimonial-card {
+  width: 340px; flex-shrink: 0;
+  background: var(--dark3);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  padding: 32px 28px;
+}
+.stars { color: var(--gold); font-size: 14px; margin-bottom: 16px; }
+.testimonial-text {
+  font-size: 14px; line-height: 1.8;
+  color: rgba(250,250,248,0.8);
+  font-style: italic; margin-bottom: 24px;
+}
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; color: var(--black);
+}
+.author-name { font-weight: 600; font-size: 14px; }
+.author-loc { font-size: 12px; color: var(--text-muted); }
+
+/* INSTAGRAM */
+#instagram { background: var(--dark); }
+.insta-grid {
+  max-width: 1200px; margin: 48px auto 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.insta-item {
+  aspect-ratio: 1; overflow: hidden;
+  position: relative; cursor: pointer;
+  border-radius: 2px;
+}
+.insta-item img {
+  width: 100%; height: 100%;
+  object-fit: cover; filter: grayscale(20%);
+  transition: var(--transition);
+}
+.insta-item:hover img { filter: none; transform: scale(1.05); }
+.insta-item::after {
+  content: '♥';
+  position: absolute; inset: 0;
+  background: rgba(201,168,76,0.7);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; color: var(--white);
+  opacity: 0; transition: var(--transition);
+}
+.insta-item:hover::after { opacity: 1; }
+.insta-cta {
+  text-align: center; margin-top: 40px;
+}
+.insta-handle {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--gold); font-size: 15px; font-weight: 500;
+  text-decoration: none; padding: 12px 28px;
+  border: 1px solid var(--gold-dark); border-radius: 2px;
+  transition: var(--transition);
+}
+.insta-handle:hover {
+  background: var(--gold); color: var(--black);
+}
+
+/* MEMBERSHIP */
+#membership { background: var(--dark3); }
+.membership-grid {
+  max-width: 1000px; margin: 56px auto 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.membership-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px; padding: 40px 28px;
+  text-align: center; position: relative;
+  transition: var(--transition);
+}
+.membership-card.featured {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.06);
+}
+.membership-card.featured::before {
+  content: 'POPULAR';
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: var(--black);
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  padding: 4px 16px; border-radius: 100px;
+}
+.membership-card:hover { transform: translateY(-6px); }
+.membership-icon { font-size: 36px; margin-bottom: 20px; }
+.membership-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; margin-bottom: 8px;
+}
+.membership-price {
+  font-size: 40px; font-weight: 700;
+  color: var(--gold); margin: 20px 0 4px;
+}
+.membership-price sup { font-size: 20px; }
+.membership-period { font-size: 12px; color: var(--text-muted); margin-bottom: 28px; }
+.membership-perks { list-style: none; text-align: left; margin-bottom: 32px; }
+.membership-perks li {
+  font-size: 13px; padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: rgba(250,250,248,0.8);
+  display: flex; align-items: center; gap: 10px;
+}
+.membership-perks li::before { content: '✦'; color: var(--gold); font-size: 10px; }
+
+/* CONTACT */
+#contact { background: var(--dark2); }
+.contact-grid {
+  max-width: 1100px; margin: 56px auto 0;
+  display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px;
+}
+.contact-info { display: flex; flex-direction: column; gap: 32px; }
+.contact-item { display: flex; gap: 20px; align-items: flex-start; }
+.contact-icon {
+  width: 48px; height: 48px; flex-shrink: 0;
+  border: 1px solid var(--gold-dark);
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.contact-item-label {
+  font-size: 11px; color: var(--gold);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px;
+}
+.contact-item-value { font-size: 15px; line-height: 1.6; color: rgba(250,250,248,0.85); }
+.contact-item-value a { color: inherit; text-decoration: none; }
+.map-placeholder {
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  height: 360px;
+}
+.map-placeholder iframe {
+  width: 100%; height: 100%; border: none;
+  filter: grayscale(30%) invert(90%) hue-rotate(180deg);
+}
+.hours-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  margin-top: 8px;
+}
+.hours-row { font-size: 13px; color: rgba(250,250,248,0.7); }
+.hours-row span { color: var(--gold); font-weight: 500; }
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  padding: 60px 32px 32px;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+}
+.footer-top {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: 48px;
+}
+.footer-brand .logo { font-size: 26px; display: block; margin-bottom: 16px; }
+.footer-brand p {
+  font-size: 13px; color: var(--text-muted);
+  line-height: 1.8; max-width: 260px; margin-bottom: 24px;
+}
+.social-links { display: flex; gap: 12px; }
+.social-link {
+  width: 40px; height: 40px;
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); text-decoration: none;
+  font-size: 16px; transition: var(--transition);
+}
+.social-link:hover {
+  border-color: var(--gold); color: var(--gold);
+  background: rgba(201,168,76,0.05);
+}
+.footer-col h4 {
+  font-size: 12px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul a {
+  color: var(--text-muted); text-decoration: none;
+  font-size: 13px; transition: color 0.3s;
+}
+.footer-col ul a:hover { color: var(--white); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: 12px; color: var(--text-muted); }
+
+/* FLOATING WHATSAPP */
+.wa-float {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 56px; height: 56px;
+  background: #25D366; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 26px;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  z-index: 998; transition: var(--transition);
+}
+.wa-float:hover { transform: scale(1.1); }
+.wa-float::before {
+  content: '';
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(37,211,102,0.3);
+  animation: waPulse 2s infinite;
+}
+@keyframes waPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.15); opacity: 0; }
+}
+
+/* POPUP */
+.popup-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 9000;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.popup-overlay.show { display: flex; }
+.popup-box {
+  background: var(--dark2);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px; padding: 48px;
+  max-width: 440px; width: 90%;
+  text-align: center; position: relative;
+}
+.popup-close {
+  position: absolute; top: 16px; right: 20px;
+  background: none; border: none; color: var(--text-muted);
+  font-size: 22px; cursor: pointer;
+}
+.popup-badge {
+  background: var(--gold);
+  color: var(--black); font-size: 11px;
+  font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; padding: 4px 16px;
+  border-radius: 100px; display: inline-block;
+  margin-bottom: 20px;
+}
+.popup-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; margin-bottom: 12px;
+}
+.popup-sub { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 32px; }
+
+/* DARK MODE */
+body.dark-mode {
+  --dark: #F5F0E8;
+  --dark2: #EDE8DF;
+  --dark3: #E0D9CE;
+  --white: #111;
+  --text-muted: #666;
+  --glass: rgba(0,0,0,0.04);
+  --glass-border: rgba(0,0,0,0.1);
+}
+
+/* ADMIN PANEL */
+#admin-panel {
+  display: none;
+  position: fixed; inset: 0;
+  background: var(--dark);
+  z-index: 99999;
+  overflow-y: auto;
+}
+#admin-panel.open { display: block; }
+.admin-nav {
+  background: var(--black);
+  padding: 16px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--glass-border);
+  position: sticky; top: 0; z-index: 10;
+}
+.admin-nav h2 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 20px; }
+.admin-sidebar-tabs {
+  display: flex; gap: 4px; flex-wrap: wrap; padding: 20px 24px;
+  border-bottom: 1px solid var(--glass-border);
+}
+.admin-tab {
+  padding: 8px 18px;
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--text-muted);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px; cursor: pointer;
+  border-radius: 2px; transition: var(--transition);
+}
+.admin-tab.active { background: var(--gold); border-color: var(--gold); color: var(--black); }
+.admin-content { padding: 24px; max-width: 900px; }
+.admin-section { display: none; }
+.admin-section.active { display: block; }
+.admin-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px; padding: 24px;
+  margin-bottom: 16px;
+}
+.admin-card h3 { font-size: 16px; margin-bottom: 16px; color: var(--gold); }
+.admin-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.admin-row:last-child { border: none; }
+.admin-actions { display: flex; gap: 8px; }
+.btn-sm {
+  padding: 6px 14px; font-size: 11px;
+  border-radius: 2px; cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  border: none; font-weight: 500;
+}
+.btn-sm.edit { background: rgba(201,168,76,0.2); color: var(--gold); }
+.btn-sm.del { background: rgba(220,50,50,0.15); color: #f66; }
+.btn-sm.approve { background: rgba(50,200,50,0.15); color: #4f4; }
+.badge-pending {
+  background: rgba(255,200,0,0.15); color: #fc0;
+  padding: 3px 10px; border-radius: 100px; font-size: 11px;
+}
+.badge-confirmed {
+  background: rgba(50,200,50,0.15); color: #4f4;
+  padding: 3px 10px; border-radius: 100px; font-size: 11px;
+}
+
+/* ANIMATIONS */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-images { height: 360px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item:first-child { grid-column: span 1; grid-row: span 1; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .membership-grid { grid-template-columns: 1fr; max-width: 420px; }
+  .insta-grid { grid-template-columns: repeat(3, 1fr); }
+  .booking-form { padding: 28px 20px; }
+}
+@media (max-width: 600px) {
+  section { padding: 72px 20px; }
+  nav { padding: 16px 20px; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .footer-top { grid-template-columns: 1fr; }
+  .insta-grid { grid-template-columns: repeat(2, 1fr); }
+  .slots-grid { grid-template-columns: repeat(3, 1fr); }
+  .staff-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-ctas { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/919923826474?text=Hi%20HairCraft!%20I'd%20like%20to%20book%20an%20appointment." class="wa-float" target="_blank">💬</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="logo">Hair<span>Craft</span></a>
+  <ul class="nav-links">
+    <li><a href="#about-strip">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-book">Book Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#about-strip" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#membership" onclick="toggleMenu()">Membership</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#booking" onclick="toggleMenu()" style="color:var(--gold)">Book Now</a>
+  <a href="#" onclick="toggleMenu(); openAdmin()" style="font-size:16px; color:var(--text-muted)">⚙ Admin</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg">
+    <div class="hero-grain"></div>
+    <div class="hero-images">
+      <div class="hero-img-panel">
+        <img src="WhatsApp%20Image%202026-04-03%20at%2015.00.07.jpeg" alt="HairCraft Interior">
+      </div>
+      <div class="hero-img-panel">
+        <img src="WhatsApp%20Image%202026-04-03%20at%2015.00.06.jpeg" alt="HairCraft Service">
+      </div>
+    </div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Est. in Goa, India ✦</div>
+    <h1 class="hero-title">
+      Crafting <em>Confidence</em><br>Through Style
+    </h1>
+    <p class="hero-sub">
+      Mapusa's premier grooming destination. Where every haircut is a craft,<br>and every client leaves transformed.
+    </p>
+    <div class="hero-ctas">
+      <a href="#booking" class="btn-primary">Book Appointment</a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about-strip">
+  <div class="about-grid">
+    <div class="about-images reveal">
+      <img class="about-img-main" src="WhatsApp%20Image%202026-04-03%20at%2015.00.07%20(2).jpeg" alt="HairCraft Salon Goa">
+      <img class="about-img-sec" src="WhatsApp%20Image%202026-04-03%20at%2015.00.07%20(1).jpeg" alt="HairCraft Interior">
+      <div class="about-badge">
+        <big>5+</big>
+        Years of<br>Craft
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">
+        Born From <span class="text-gold">Passion,</span><br>Built on Craft
+      </h2>
+      <p class="section-sub" style="max-width:100%; margin-bottom:20px;">
+        Faiz Shaikh, 34, is a passionate hair professional based in Mapusa, Goa with a singular vision — to elevate grooming from a routine chore to a confident experience.
+      </p>
+      <p class="section-sub" style="max-width:100%;">
+        Starting with a deep interest in modern hairstyling trends, Faiz spent years mastering haircuts, beard styling, and the art of the client experience. HairCraft is the culmination of that journey — a space where modern aesthetics meet professional precision, inspired by Goa's vibrant lifestyle.
+      </p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Services</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5★</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Expert Haircrafters</div>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary" style="margin-top:40px; display:inline-block;">Visit Us in Mapusa</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="text-center reveal">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Premium <span class="text-gold">Services</span></h2>
+      <p class="section-sub">Every service is delivered with precision, care, and the signature HairCraft touch.</p>
+    </div>
+    <div class="services-tabs reveal">
+      <button class="tab-btn active" onclick="filterServices('all')">All Services</button>
+      <button class="tab-btn" onclick="filterServices('haircut')">Haircuts</button>
+      <button class="tab-btn" onclick="filterServices('beard')">Beard & Face</button>
+      <button class="tab-btn" onclick="filterServices('treatment')">Treatments</button>
+      <button class="tab-btn" onclick="filterServices('styling')">Styling</button>
+    </div>
+    <div class="services-grid reveal" id="servicesGrid">
+      <!-- Services injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="text-center reveal">
+      <div class="section-label">Reserve Your Spot</div>
+      <h2 class="section-title">Book an <span class="text-gold">Appointment</span></h2>
+      <p class="section-sub">Simple, fast, and hassle-free — your next great look is just a few taps away.</p>
+    </div>
+    <div class="booking-form reveal">
+      <div class="booking-steps">
+        <div class="step active" id="step1">
+          <div class="step-num">1</div>
+          <div class="step-label">Service</div>
+        </div>
+        <div class="step" id="step2">
+          <div class="step-num">2</div>
+          <div class="step-label">Haircrafter</div>
+        </div>
+        <div class="step" id="step3">
+          <div class="step-num">3</div>
+          <div class="step-label">Date & Time</div>
+        </div>
+        <div class="step" id="step4">
+          <div class="step-num">4</div>
+          <div class="step-label">Details</div>
+        </div>
+      </div>
+
+      <!-- Panel 1 -->
+      <div class="booking-panel active" id="panel1">
+        <div class="form-group">
+          <label class="form-label">Select Service</label>
+          <select class="form-control" id="bookService">
+            <option value="">— Choose a Service —</option>
+            <optgroup label="Haircuts">
+              <option>Classic Cut (₹200 · 30 min)</option>
+              <option>Fade / Taper (₹300 · 45 min)</option>
+              <option>Kids Cut (₹150 · 20 min)</option>
+            </optgroup>
+            <optgroup label="Beard">
+              <option>Beard Trim (₹150 · 20 min)</option>
+              <option>Full Beard Shape (₹250 · 30 min)</option>
+              <option>Clean Shave (₹150 · 20 min)</option>
+            </optgroup>
+            <optgroup label="Treatments">
+              <option>Keratin Treatment (₹2500 · 2 hrs)</option>
+              <option>Hair Spa (₹800 · 60 min)</option>
+              <option>Scalp Treatment (₹600 · 45 min)</option>
+            </optgroup>
+            <optgroup label="Styling">
+              <option>Hair Color (from ₹1200)</option>
+              <option>Blow Dry & Style (₹400 · 40 min)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="booking-nav">
+          <button class="btn-primary" style="width:100%" onclick="nextStep(2)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Panel 2 -->
+      <div class="booking-panel" id="panel2">
+        <p class="form-label" style="margin-bottom:20px">Choose Your Haircrafter</p>
+        <div class="staff-grid" id="staffBookingGrid">
+          <!-- Rendered by renderStaffCards() -->
+        </div>
+        <div class="booking-nav" style="margin-top:32px">
+          <button class="btn-outline" onclick="nextStep(1)">← Back</button>
+          <button class="btn-primary" onclick="nextStep(3)" style="flex:1">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Panel 3 -->
+      <div class="booking-panel" id="panel3">
+        <div class="form-group">
+          <label class="form-label">Select Date</label>
+          <input type="date" class="form-control" id="bookDate" min="">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Available Slots</label>
+          <div class="slots-grid" id="slotsGrid"></div>
+        </div>
+        <div class="booking-nav">
+          <button class="btn-outline" onclick="nextStep(2)">← Back</button>
+          <button class="btn-primary" onclick="nextStep(4)" style="flex:1">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Panel 4 -->
+      <div class="booking-panel" id="panel4">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-control" id="clientName" placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-control" id="clientPhone" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Special Requests (optional)</label>
+          <input type="text" class="form-control" id="clientNotes" placeholder="Any notes for your Haircrafter?">
+        </div>
+        <div id="bookingError" style="display:none; color:#f66; font-size:13px; margin-bottom:12px; padding:10px; border:1px solid rgba(255,100,100,0.3); border-radius:2px; background:rgba(255,100,100,0.05);">
+          ⚠ Please enter your name and phone number to continue.
+        </div>
+        <button class="btn-primary" style="width:100%" onclick="confirmBooking()">
+          💬 Confirm & Send to WhatsApp ✦
+        </button>
+        <p style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:12px;">
+          This will open WhatsApp with your booking details pre-filled and send it directly to Faiz.
+        </p>
+        <div class="booking-nav" style="margin-top:16px">
+          <button class="btn-outline" onclick="nextStep(3)" style="width:100%">← Back</button>
+        </div>
+      </div>
+
+      <!-- Confirmation -->
+      <div class="booking-panel" id="panelConfirm">
+        <div class="confirmation">
+          <div class="check">✓</div>
+          <h3 style="font-family:'Playfair Display',serif; font-size:26px; margin-bottom:12px">Booking Sent!</h3>
+          <p style="color:var(--text-muted); font-size:14px; line-height:1.8; margin-bottom:8px">
+            Your appointment details have been sent to Faiz on WhatsApp.
+          </p>
+          <p style="color:var(--text-muted); font-size:13px; line-height:1.8; margin-bottom:32px;">
+            If WhatsApp didn't open automatically, tap the button below.
+          </p>
+          <a id="waConfirmLink" href="#" class="whatsapp-btn" target="_blank">💬 Open WhatsApp Again</a>
+          <button class="btn-outline" style="margin-top:16px; width:100%" onclick="resetBooking()">Book Another Appointment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="text-center reveal">
+    <div class="section-label">The HairCraft Experience</div>
+    <h2 class="section-title">Our <span class="text-gold">Gallery</span></h2>
+    <p class="section-sub">A glimpse inside our premium space and transformations.</p>
+  </div>
+  <div class="gallery-grid reveal" style="max-width:1200px; margin: 56px auto 0">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="WhatsApp%20Image%202026-04-03%20at%2015.00.07.jpeg" alt="HairCraft Salon Interior">
+      <div class="gallery-overlay"><span>Premium Interior</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="WhatsApp%20Image%202026-04-03%20at%2015.00.06.jpeg" alt="Professional Grooming">
+      <div class="gallery-overlay"><span>Expert Grooming</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="WhatsApp%20Image%202026-04-03%20at%2015.00.07%20(1).jpeg" alt="Salon Interior">
+      <div class="gallery-overlay"><span>Clean & Modern</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="WhatsApp%20Image%202026-04-03%20at%2015.00.07%20(2).jpeg" alt="Haircraft Salon Goa">
+      <div class="gallery-overlay"><span>Ambience</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="WhatsApp%20Image%202026-04-03%20at%2015.00.05.jpeg" alt="HairCraft Exterior">
+      <div class="gallery-overlay"><span>Our Location</span></div>
+    </div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="text-center reveal">
+    <div class="section-label">What Clients Say</div>
+    <h2 class="section-title">Loved by <span class="text-gold">Goans</span></h2>
+  </div>
+  <div class="testimonials-track-wrapper reveal">
+    <div class="testimonials-track" id="testimonialsTrack"></div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div class="text-center reveal">
+    <div class="section-label">Follow the Craft</div>
+    <h2 class="section-title">On <span class="text-gold">Instagram</span></h2>
+    <p class="section-sub">Daily inspiration from our chairs to your feed.</p>
+  </div>
+  <div class="insta-grid reveal">
+    <div class="insta-item"><img src="WhatsApp%20Image%202026-04-03%20at%2015.00.07.jpeg" alt="HairCraft"></div>
+    <div class="insta-item"><img src="WhatsApp%20Image%202026-04-03%20at%2015.00.06.jpeg" alt="HairCraft"></div>
+    <div class="insta-item"><img src="WhatsApp%20Image%202026-04-03%20at%2015.00.07%20(1).jpeg" alt="HairCraft"></div>
+    <div class="insta-item"><img src="WhatsApp%20Image%202026-04-03%20at%2015.00.07%20(2).jpeg" alt="HairCraft"></div>
+    <div class="insta-item"><img src="WhatsApp%20Image%202026-04-03%20at%2015.00.05.jpeg" alt="HairCraft"></div>
+    <div class="insta-item"><img src="WhatsApp%20Image%202026-04-03%20at%2015.00.07.jpeg" alt="HairCraft"></div>
+  </div>
+  <div class="insta-cta reveal">
+    <a href="https://www.instagram.com/_haircraftsalon_" class="insta-handle" target="_blank">
+      📸 @_haircraftsalon_
+    </a>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership">
+  <div class="text-center reveal">
+    <div class="section-label">Exclusive Membership</div>
+    <h2 class="section-title">Join the <span class="text-gold">HairCraft Club</span></h2>
+    <p class="section-sub">Premium perks, priority booking, and exclusive discounts for our most loyal clients.</p>
+  </div>
+  <div class="membership-grid">
+    <div class="membership-card reveal">
+      <div class="membership-icon">🪙</div>
+      <div class="membership-name">Silver</div>
+      <div class="membership-price"><sup>₹</sup>299</div>
+      <div class="membership-period">per year</div>
+      <ul class="membership-perks">
+        <li>10% off all haircuts</li>
+        <li>Priority weekend slots</li>
+        <li>Free beard trim monthly</li>
+        <li>Birthday discount 20%</li>
+      </ul>
+      <a href="#booking" class="btn-outline" style="width:100%; text-align:center; display:block">Get Started</a>
+    </div>
+    <div class="membership-card featured reveal">
+      <div class="membership-icon">🥇</div>
+      <div class="membership-name">Gold</div>
+      <div class="membership-price"><sup>₹</sup>499</div>
+      <div class="membership-period">per year</div>
+      <ul class="membership-perks">
+        <li>20% off all services</li>
+        <li>Priority booking any day</li>
+        <li>Free hair spa quarterly</li>
+        <li>Dedicated Haircrafter</li>
+        <li>Birthday treatment FREE</li>
+        <li>Loyalty points 2x</li>
+      </ul>
+      <a href="#booking" class="btn-primary" style="width:100%; text-align:center; display:block">Get Started</a>
+    </div>
+    <div class="membership-card reveal">
+      <div class="membership-icon">💎</div>
+      <div class="membership-name">Platinum</div>
+      <div class="membership-price"><sup>₹</sup>999</div>
+      <div class="membership-period">per year</div>
+      <ul class="membership-perks">
+        <li>35% off all services</li>
+        <li>Anytime walk-in priority</li>
+        <li>Monthly free hair treatment</li>
+        <li>Complimentary styling</li>
+        <li>Exclusive member events</li>
+        <li>Home visit option*</li>
+      </ul>
+      <a href="#booking" class="btn-outline" style="width:100%; text-align:center; display:block">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="text-center reveal">
+    <div class="section-label">Find Us</div>
+    <h2 class="section-title">Visit <span class="text-gold">HairCraft</span></h2>
+    <p class="section-sub">Come say hello. We're right at the heart of Mapusa, Goa.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-value">
+            Opp. Leticia Building, Apt<br>Khorlim, Mapusa, Goa 403507
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-item-label">Phone / WhatsApp</div>
+          <div class="contact-item-value">
+            <a href="tel:+919923826474">+91 99238 26474</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-item-label">Instagram</div>
+          <div class="contact-item-value">
+            <a href="https://www.instagram.com/_haircraftsalon_" target="_blank">@_haircraftsalon_</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-item-label">Working Hours</div>
+          <div class="hours-grid">
+            <div class="hours-row">Mon – Sat</div><div class="hours-row"><span>10:00 AM – 9:00 PM</span></div>
+            <div class="hours-row">Sunday</div><div class="hours-row"><span>11:00 AM – 7:00 PM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-placeholder reveal">
+      <iframe
+        src="https://maps.google.com/maps?q=opp.+Leticia+Building,+Khorlim,+Mapusa,+Goa+403507&output=embed"
+        allowfullscreen loading="lazy" title="HairCraft Salon Location">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="logo">Hair<span>Craft</span></a>
+        <p>Crafting confidence through style. Premium grooming in the heart of Mapusa, Goa.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/_haircraftsalon_" class="social-link" target="_blank">📸</a>
+          <a href="https://wa.me/919923826474" class="social-link" target="_blank">💬</a>
+          <a href="tel:+919923826474" class="social-link">📞</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about-strip">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#booking">Book Appointment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Haircuts</a></li>
+          <li><a href="#services">Beard Styling</a></li>
+          <li><a href="#services">Hair Treatments</a></li>
+          <li><a href="#services">Keratin</a></li>
+          <li><a href="#services">Hair Spa</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+919923826474">+91 99238 26474</a></li>
+          <li><a href="https://wa.me/919923826474">WhatsApp Us</a></li>
+          <li><a>Khorlim, Mapusa, Goa</a></li>
+          <li><a href="#" onclick="openAdmin()">Admin Login</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 HairCraft Salon by Faiz Shaikh. All rights reserved.</p>
+      <p style="color:var(--gold-dark)">Made with ✦ in Goa</p>
+    </div>
+  </div>
+</footer>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div class="popup-badge">Special Offer</div>
+    <h2 class="popup-title">First Visit?<br><span class="text-gold">Get 20% Off!</span></h2>
+    <p class="popup-sub">Book your first appointment at HairCraft Salon and enjoy 20% off any service. Use code <strong>WELCOME20</strong> at checkout.</p>
+    <a href="#booking" class="btn-primary" onclick="closePopup()" style="width:100%; text-align:center; display:block">Book Now & Save</a>
+    <button onclick="closePopup()" style="background:none; border:none; color:var(--text-muted); font-size:12px; margin-top:16px; cursor:pointer; width:100%">No thanks, I'll pay full price</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel">
+
+  <!-- LOGIN SCREEN -->
+  <div id="admin-login-screen" style="min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--dark);">
+    <div style="background:var(--dark2); border:1px solid var(--glass-border); border-radius:8px; padding:48px 40px; width:100%; max-width:400px; text-align:center;">
+      <div style="font-size:40px; margin-bottom:16px;">✂</div>
+      <h2 style="font-family:'Playfair Display',serif; color:var(--gold); font-size:26px; margin-bottom:6px;">Admin Login</h2>
+      <p style="color:var(--text-muted); font-size:13px; margin-bottom:32px;">HairCraft Salon · Owner Access Only</p>
+      <div class="form-group" style="position:relative;">
+        <label class="form-label" style="text-align:left; display:block;">Password</label>
+        <input type="password" class="form-control" id="adminPasswordInput" placeholder="Enter your password" onkeydown="if(event.key==='Enter')checkAdminPassword()">
+        <span onclick="toggleAdminPwVis()" style="position:absolute;right:14px;top:38px;cursor:pointer;color:var(--text-muted);font-size:16px;" id="pwEye">👁</span>
+      </div>
+      <div id="adminLoginError" style="display:none; color:#f66; font-size:13px; margin-bottom:12px; padding:8px; border-radius:4px; background:rgba(255,80,80,0.07);">
+        ❌ Wrong password. Please try again.
+      </div>
+      <button class="btn-primary" style="width:100%; margin-top:8px;" onclick="checkAdminPassword()">Login to Admin ✦</button>
+      <button onclick="closeAdmin()" style="background:none;border:none;color:var(--text-muted);font-size:12px;margin-top:20px;cursor:pointer;width:100%;">← Back to Website</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD (hidden until login) -->
+  <div id="admin-dashboard" style="display:none;">
+    <div class="admin-nav">
+      <h2>⚙ HairCraft Admin</h2>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span style="font-size:12px;color:var(--gold);">👋 Welcome, Faiz</span>
+        <button class="btn-sm edit" onclick="adminLogout()">Logout</button>
+        <button class="btn-sm del" onclick="closeAdmin()">✕ Close</button>
+      </div>
+    </div>
+    <div class="admin-sidebar-tabs">
+      <button class="admin-tab active" onclick="adminTab('services')">✂ Services</button>
+      <button class="admin-tab" onclick="adminTab('staff')">👤 Staff</button>
+      <button class="admin-tab" onclick="adminTab('offers')">🎁 Offers</button>
+      <button class="admin-tab" onclick="adminTab('hours')">🕐 Hours</button>
+      <button class="admin-tab" onclick="adminTab('membership')">💎 Membership</button>
+      <button class="admin-tab" onclick="adminTab('popup')">📢 Popup</button>
+    </div>
+    <div class="admin-content">
+
+      <!-- SERVICES -->
+      <div class="admin-section active" id="admin-services">
+        <div class="admin-card">
+          <h3>✂ Manage Services</h3>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:20px;">Edit name, price, duration. Changes show on the website instantly.</p>
+          <div id="servicesList"></div>
+        </div>
+        <div class="admin-card" style="margin-top:16px;">
+          <h3>➕ Add New Service</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group"><label class="form-label">Service Name</label><input type="text" class="form-control" id="newSvcName" placeholder="e.g. Hair Spa"></div>
+            <div class="form-group"><label class="form-label">Category</label>
+              <select class="form-control" id="newSvcCat">
+                <option value="haircut">Haircut</option>
+                <option value="beard">Beard</option>
+                <option value="treatment">Treatment</option>
+                <option value="styling">Styling</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Price</label><input type="text" class="form-control" id="newSvcPrice" placeholder="e.g. ₹500"></div>
+            <div class="form-group"><label class="form-label">Duration</label><input type="text" class="form-control" id="newSvcDuration" placeholder="e.g. 45 min"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Description</label><input type="text" class="form-control" id="newSvcDesc" placeholder="Short description of the service"></div>
+          <button class="btn-primary" onclick="addService()">➕ Add Service</button>
+        </div>
+      </div>
+
+      <!-- STAFF -->
+      <div class="admin-section" id="admin-staff">
+        <div class="admin-card">
+          <h3>👤 Manage Haircrafters</h3>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:20px;">Edit staff names and roles shown in the booking form.</p>
+          <div id="staffList"></div>
+        </div>
+        <div class="admin-card" style="margin-top:16px;">
+          <h3>➕ Add New Haircrafter</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group"><label class="form-label">Name</label><input type="text" class="form-control" id="newStaffName" placeholder="Full name"></div>
+            <div class="form-group"><label class="form-label">Role</label><input type="text" class="form-control" id="newStaffRole" placeholder="e.g. Senior Stylist"></div>
+            <div class="form-group"><label class="form-label">Availability</label><input type="text" class="form-control" id="newStaffAvail" placeholder="e.g. Mon–Sat"></div>
+            <div class="form-group"><label class="form-label">Icon (emoji)</label><input type="text" class="form-control" id="newStaffIcon" placeholder="e.g. ✂" maxlength="4"></div>
+          </div>
+          <button class="btn-primary" onclick="addStaff()">➕ Add Haircrafter</button>
+        </div>
+      </div>
+
+      <!-- OFFERS -->
+      <div class="admin-section" id="admin-offers">
+        <div class="admin-card">
+          <h3>🎁 Manage Offers & Discounts</h3>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:20px;">These appear in the welcome popup and can be shared with clients.</p>
+          <div id="offersList"></div>
+        </div>
+        <div class="admin-card" style="margin-top:16px;">
+          <h3>➕ Add New Offer</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group"><label class="form-label">Offer Code</label><input type="text" class="form-control" id="newOfferCode" placeholder="e.g. SUMMER20"></div>
+            <div class="form-group"><label class="form-label">Description</label><input type="text" class="form-control" id="newOfferDesc" placeholder="e.g. 20% off all services"></div>
+          </div>
+          <button class="btn-primary" onclick="addOffer()">➕ Add Offer</button>
+        </div>
+      </div>
+
+      <!-- HOURS -->
+      <div class="admin-section" id="admin-hours">
+        <div class="admin-card">
+          <h3>🕐 Business Hours & Contact</h3>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:20px;">Changes apply instantly to the Contact section of the website.</p>
+          <div class="form-group"><label class="form-label">Phone / WhatsApp Number</label><input type="text" class="form-control" id="settPhone" value="+91 99238 26474"></div>
+          <div class="form-group"><label class="form-label">Address</label><input type="text" class="form-control" id="settAddress" value="Opp. Leticia Building, Khorlim, Mapusa, Goa 403507"></div>
+          <div class="form-group"><label class="form-label">Monday – Saturday Hours</label><input type="text" class="form-control" id="settMonSat" value="10:00 AM – 9:00 PM"></div>
+          <div class="form-group"><label class="form-label">Sunday Hours</label><input type="text" class="form-control" id="settSun" value="11:00 AM – 7:00 PM"></div>
+          <button class="btn-primary" onclick="saveSettings()">💾 Save Changes</button>
+          <div id="settSaved" style="display:none;color:#4f4;font-size:13px;margin-top:12px;">✅ Saved successfully!</div>
+        </div>
+      </div>
+
+      <!-- MEMBERSHIP -->
+      <div class="admin-section" id="admin-membership">
+        <div class="admin-card">
+          <h3>💎 Membership Plans</h3>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:20px;">Edit plan names and prices shown on the website.</p>
+          <div id="membershipList"></div>
+          <button class="btn-primary" style="margin-top:16px;" onclick="saveMembership()">💾 Save Membership Prices</button>
+          <div id="memberSaved" style="display:none;color:#4f4;font-size:13px;margin-top:12px;">✅ Saved!</div>
+        </div>
+      </div>
+
+      <!-- POPUP -->
+      <div class="admin-section" id="admin-popup">
+        <div class="admin-card">
+          <h3>📢 Welcome Popup Offer</h3>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:20px;">This popup appears when a new visitor opens the website.</p>
+          <div class="form-group"><label class="form-label">Popup Title</label><input type="text" class="form-control" id="popupTitle" value="First Visit? Get 20% Off!"></div>
+          <div class="form-group"><label class="form-label">Popup Message</label><textarea class="form-control" id="popupMsg" rows="3" style="resize:vertical;">Book your first appointment at HairCraft Salon and enjoy 20% off any service. Use code WELCOME20 at checkout.</textarea></div>
+          <div class="form-group"><label class="form-label">Button Text</label><input type="text" class="form-control" id="popupBtn" value="Book Now & Save"></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="savePopup()">💾 Save Popup</button>
+            <button class="btn-sm edit" style="padding:10px 20px;" onclick="previewPopup()">👁 Preview Popup</button>
+          </div>
+          <div id="popupSaved" style="display:none;color:#4f4;font-size:13px;margin-top:12px;">✅ Popup updated!</div>
+        </div>
+      </div>
+
+    </div><!-- end admin-content -->
+  </div><!-- end admin-dashboard -->
+</div><!-- end admin-panel -->
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 60);
+});
+
+// Mobile menu
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Popup
+setTimeout(() => {
+  if (!sessionStorage.getItem('popupSeen')) {
+    document.getElementById('popup').classList.add('show');
+    sessionStorage.setItem('popupSeen', '1');
+  }
+}, 4000);
+function closePopup() { document.getElementById('popup').classList.remove('show'); }
+
+// ============================================================
+// ADMIN — Password Protected, Fully Functional
+// ============================================================
+const ADMIN_PASSWORD = 'YAZDAAN@haircraft';
+
+function openAdmin() {
+  document.getElementById('admin-panel').classList.add('open');
+  // If already logged in this session, skip login
+  if (sessionStorage.getItem('adminAuth') === '1') {
+    showDashboard();
+  } else {
+    document.getElementById('admin-login-screen').style.display = 'flex';
+    document.getElementById('admin-dashboard').style.display = 'none';
+  }
+}
+function closeAdmin() {
+  document.getElementById('admin-panel').classList.remove('open');
+  document.getElementById('adminPasswordInput').value = '';
+  document.getElementById('adminLoginError').style.display = 'none';
+}
+function adminLogout() {
+  sessionStorage.removeItem('adminAuth');
+  document.getElementById('admin-login-screen').style.display = 'flex';
+  document.getElementById('admin-dashboard').style.display = 'none';
+  document.getElementById('adminPasswordInput').value = '';
+}
+function checkAdminPassword() {
+  const val = document.getElementById('adminPasswordInput').value;
+  if (val === ADMIN_PASSWORD) {
+    sessionStorage.setItem('adminAuth', '1');
+    document.getElementById('adminLoginError').style.display = 'none';
+    showDashboard();
+  } else {
+    document.getElementById('adminLoginError').style.display = 'block';
+    document.getElementById('adminPasswordInput').value = '';
+    document.getElementById('adminPasswordInput').focus();
+  }
+}
+function toggleAdminPwVis() {
+  const inp = document.getElementById('adminPasswordInput');
+  const eye = document.getElementById('pwEye');
+  if (inp.type === 'password') { inp.type = 'text'; eye.textContent = '🙈'; }
+  else { inp.type = 'password'; eye.textContent = '👁'; }
+}
+function showDashboard() {
+  document.getElementById('admin-login-screen').style.display = 'none';
+  document.getElementById('admin-dashboard').style.display = 'block';
+  renderAdminServices();
+  renderAdminStaff();
+  renderAdminOffers();
+  renderAdminMembership();
+}
+function adminTab(id) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('admin-' + id).classList.add('active');
+}
+
+// ---------- SERVICES ----------
+function renderAdminServices() {
+  const list = document.getElementById('servicesList');
+  list.innerHTML = services.map((s, i) => `
+    <div class="admin-row" id="svcRow${i}">
+      <div style="flex:1; display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+        <input type="text" class="form-control" style="font-size:13px;padding:8px 10px;" value="${s.name}" onchange="services[${i}].name=this.value; renderServices(currentFilter);">
+        <input type="text" class="form-control" style="font-size:13px;padding:8px 10px;" value="${s.price}" onchange="services[${i}].price=this.value; renderServices(currentFilter);">
+        <input type="text" class="form-control" style="font-size:13px;padding:8px 10px;" value="${s.duration}" onchange="services[${i}].duration=this.value; renderServices(currentFilter);">
+      </div>
+      <button class="btn-sm del" style="margin-left:10px;" onclick="deleteService(${i})">🗑</button>
+    </div>
+  `).join('');
+}
+function deleteService(i) {
+  if (confirm('Delete "' + services[i].name + '"?')) {
+    services.splice(i, 1);
+    renderServices(currentFilter);
+    renderAdminServices();
+  }
+}
+function addService() {
+  const name = document.getElementById('newSvcName').value.trim();
+  const price = document.getElementById('newSvcPrice').value.trim();
+  const duration = document.getElementById('newSvcDuration').value.trim();
+  const desc = document.getElementById('newSvcDesc').value.trim();
+  const cat = document.getElementById('newSvcCat').value;
+  if (!name || !price) { alert('Please enter at least a name and price.'); return; }
+  services.push({ cat, icon: '✂', name, desc: desc || 'Professional service by our expert Haircrafters.', price, duration: duration || '30 min' });
+  renderServices(currentFilter);
+  renderAdminServices();
+  document.getElementById('newSvcName').value = '';
+  document.getElementById('newSvcPrice').value = '';
+  document.getElementById('newSvcDuration').value = '';
+  document.getElementById('newSvcDesc').value = '';
+}
+
+// ---------- STAFF ----------
+function renderAdminStaff() {
+  const list = document.getElementById('staffList');
+  list.innerHTML = staffData.map((s, i) => `
+    <div class="admin-row">
+      <div style="flex:1; display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+        <input type="text" class="form-control" style="font-size:13px;padding:8px 10px;" value="${s.name}" onchange="staffData[${i}].name=this.value; renderStaffCards();">
+        <input type="text" class="form-control" style="font-size:13px;padding:8px 10px;" value="${s.role}" onchange="staffData[${i}].role=this.value; renderStaffCards();">
+        <input type="text" class="form-control" style="font-size:13px;padding:8px 10px;" value="${s.avail}" onchange="staffData[${i}].avail=this.value;">
+      </div>
+      ${i > 0 ? `<button class="btn-sm del" style="margin-left:10px;" onclick="deleteStaff(${i})">🗑</button>` : '<div style="width:40px;"></div>'}
+    </div>
+  `).join('');
+}
+function deleteStaff(i) {
+  if (confirm('Remove ' + staffData[i].name + '?')) {
+    staffData.splice(i, 1);
+    renderStaffCards();
+    renderAdminStaff();
+  }
+}
+function addStaff() {
+  const name = document.getElementById('newStaffName').value.trim();
+  const role = document.getElementById('newStaffRole').value.trim();
+  const avail = document.getElementById('newStaffAvail').value.trim();
+  const icon = document.getElementById('newStaffIcon').value.trim() || '💈';
+  if (!name) { alert('Please enter a name.'); return; }
+  staffData.push({ name, role: role || 'Haircrafter', avail: avail || 'Mon–Sat', icon });
+  renderStaffCards();
+  renderAdminStaff();
+  document.getElementById('newStaffName').value = '';
+  document.getElementById('newStaffRole').value = '';
+  document.getElementById('newStaffAvail').value = '';
+  document.getElementById('newStaffIcon').value = '';
+}
+
+// ---------- OFFERS ----------
+function renderAdminOffers() {
+  const list = document.getElementById('offersList');
+  list.innerHTML = offersData.map((o, i) => `
+    <div class="admin-row">
+      <div style="flex:1; display:grid; grid-template-columns:1fr 2fr; gap:8px;">
+        <input type="text" class="form-control" style="font-size:13px;padding:8px 10px; font-weight:600;" value="${o.code}" onchange="offersData[${i}].code=this.value;">
+        <input type="text" class="form-control" style="font-size:13px;padding:8px 10px;" value="${o.desc}" onchange="offersData[${i}].desc=this.value;">
+      </div>
+      <button class="btn-sm del" style="margin-left:10px;" onclick="deleteOffer(${i})">🗑</button>
+    </div>
+  `).join('');
+}
+function deleteOffer(i) {
+  if (confirm('Delete offer ' + offersData[i].code + '?')) {
+    offersData.splice(i, 1);
+    renderAdminOffers();
+  }
+}
+function addOffer() {
+  const code = document.getElementById('newOfferCode').value.trim().toUpperCase();
+  const desc = document.getElementById('newOfferDesc').value.trim();
+  if (!code || !desc) { alert('Please fill in both fields.'); return; }
+  offersData.push({ code, desc });
+  renderAdminOffers();
+  document.getElementById('newOfferCode').value = '';
+  document.getElementById('newOfferDesc').value = '';
+}
+
+// ---------- SETTINGS / HOURS ----------
+function saveSettings() {
+  const phone = document.getElementById('settPhone').value.trim();
+  const address = document.getElementById('settAddress').value.trim();
+  const monSat = document.getElementById('settMonSat').value.trim();
+  const sun = document.getElementById('settSun').value.trim();
+  // Update contact section live
+  document.querySelectorAll('.contact-item-value a[href^="tel"]').forEach(el => { el.textContent = phone; el.href = 'tel:' + phone.replace(/\s/g,''); });
+  document.querySelectorAll('.contact-item-value').forEach(el => {
+    if (el.textContent.includes('Mapusa') || el.textContent.includes('Khorlim')) el.innerHTML = address;
+  });
+  // Update hours rows
+  const hourRows = document.querySelectorAll('.hours-row span');
+  if (hourRows[0]) hourRows[0].textContent = monSat;
+  if (hourRows[1]) hourRows[1].textContent = sun;
+  const saved = document.getElementById('settSaved');
+  saved.style.display = 'block';
+  setTimeout(() => saved.style.display = 'none', 3000);
+}
+
+// ---------- MEMBERSHIP ----------
+function renderAdminMembership() {
+  const list = document.getElementById('membershipList');
+  list.innerHTML = membershipData.map((m, i) => `
+    <div class="admin-row">
+      <div style="flex:1; display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:center;">
+        <strong style="color:var(--gold);">${m.name}</strong>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="color:var(--text-muted);font-size:13px;">₹</span>
+          <input type="number" class="form-control" style="font-size:15px;padding:8px 10px;font-weight:700;" value="${m.price}" onchange="membershipData[${i}].price=this.value;">
+          <span style="color:var(--text-muted);font-size:12px;">/yr</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+function saveMembership() {
+  // Update membership cards on the live page
+  const cards = document.querySelectorAll('.membership-price');
+  membershipData.forEach((m, i) => {
+    if (cards[i]) cards[i].innerHTML = `<sup>₹</sup>${m.price}`;
+  });
+  const saved = document.getElementById('memberSaved');
+  saved.style.display = 'block';
+  setTimeout(() => saved.style.display = 'none', 3000);
+}
+
+// ---------- POPUP EDITOR ----------
+function savePopup() {
+  const title = document.getElementById('popupTitle').value;
+  const msg = document.getElementById('popupMsg').value;
+  const btn = document.getElementById('popupBtn').value;
+  document.querySelector('.popup-title').innerHTML = title;
+  document.querySelector('.popup-sub').textContent = msg;
+  document.querySelector('.popup-box .btn-primary').textContent = btn;
+  const saved = document.getElementById('popupSaved');
+  saved.style.display = 'block';
+  setTimeout(() => saved.style.display = 'none', 3000);
+}
+function previewPopup() {
+  closeAdmin();
+  sessionStorage.removeItem('popupSeen');
+  document.getElementById('popup').classList.add('show');
+}
+
+// Gallery Lightbox
+function openLightbox(el) {
+  const img = el.querySelector('img');
+  document.getElementById('lightboxImg').src = img.src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+// ============================================================
+// SHARED DATA STORES
+// ============================================================
+let currentFilter = 'all';
+
+let staffData = [
+  { name: 'Faiz Shaikh', role: 'Owner & Senior Stylist', avail: 'Mon–Sun', icon: '✂' },
+  { name: 'Chinu', role: 'Grooming Specialist', avail: 'Mon–Sat', icon: '💈' },
+  { name: 'Rameez', role: 'Color Specialist', avail: 'Tue–Sun', icon: '🎨' },
+];
+
+let offersData = [
+  { code: 'WELCOME20', desc: '20% off first visit' },
+  { code: 'SUNDAY10', desc: '10% off on Sundays' },
+];
+
+let membershipData = [
+  { name: 'Silver', price: 299 },
+  { name: 'Gold', price: 499 },
+  { name: 'Platinum', price: 999 },
+];
+
+function renderStaffCards() {
+  const grid = document.getElementById('staffBookingGrid');
+  if (!grid) return;
+  grid.innerHTML = staffData.map(s => `
+    <div class="staff-card" onclick="selectStaff(this)">
+      <div class="staff-avatar">${s.icon}</div>
+      <div class="staff-name">${s.name}</div>
+      <div class="staff-role">${s.role}</div>
+    </div>
+  `).join('');
+}
+
+// Services Data
+let services = [
+  { cat: 'haircut', icon: '✂', name: 'Classic Cut', desc: 'Precision scissor cut tailored to your face shape and style preference.', price: '₹200', duration: '30 min' },
+  { cat: 'haircut', icon: '💈', name: 'Fade / Taper', desc: 'Skin fade or taper with expert blending for a clean, modern look.', price: '₹300', duration: '45 min' },
+  { cat: 'haircut', icon: '👦', name: 'Kids Cut', desc: 'Gentle and fun cuts for the young ones, handled with care and patience.', price: '₹150', duration: '20 min' },
+  { cat: 'beard', icon: '🧔', name: 'Beard Trim', desc: 'Neat, precise beard trimming to maintain your look between full grooming sessions.', price: '₹150', duration: '20 min' },
+  { cat: 'beard', icon: '🪒', name: 'Full Beard Shape', desc: 'Complete beard shaping with oil, hot towel, and finishing products.', price: '₹250', duration: '30 min' },
+  { cat: 'beard', icon: '✨', name: 'Clean Shave', desc: 'Traditional hot towel close shave for a smooth, refreshed finish.', price: '₹150', duration: '20 min' },
+  { cat: 'treatment', icon: '💆', name: 'Hair Spa', desc: 'Deep conditioning treatment to nourish, restore, and add brilliant shine.', price: '₹800', duration: '60 min' },
+  { cat: 'treatment', icon: '🌿', name: 'Scalp Treatment', desc: 'Targeted scalp care to address dryness, flaking, or thinning hair.', price: '₹600', duration: '45 min' },
+  { cat: 'treatment', icon: '⚡', name: 'Keratin Treatment', desc: 'Salon-grade smoothing treatment for frizz-free, silky hair for months.', price: '₹2500', duration: '2 hrs' },
+  { cat: 'styling', icon: '🎨', name: 'Hair Color', desc: 'Global color, highlights, or balayage using premium professional products.', price: 'from ₹1200', duration: '90 min' },
+  { cat: 'styling', icon: '💨', name: 'Blow Dry & Style', desc: 'Expert blowout and style to leave your hair looking salon-perfect.', price: '₹400', duration: '40 min' },
+  { cat: 'haircut', icon: '💇', name: 'Hair + Beard Combo', desc: 'Our most popular combo — fresh cut and full beard grooming together.', price: '₹450', duration: '60 min' },
+];
+
+function renderServices(filter = 'all') {
+  const grid = document.getElementById('servicesGrid');
+  const filtered = filter === 'all' ? services : services.filter(s => s.cat === filter);
+  grid.innerHTML = filtered.map(s => `
+    <div class="service-card">
+      <div class="service-icon">${s.icon}</div>
+      <h3 class="service-name">${s.name}</h3>
+      <p class="service-desc">${s.desc}</p>
+      <div class="service-meta">
+        <span class="service-price">${s.price}</span>
+        <span class="service-duration">⏱ ${s.duration}</span>
+      </div>
+    </div>
+  `).join('');
+}
+renderServices();
+renderStaffCards();
+
+function filterServices(cat) {
+  currentFilter = cat;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderServices(cat);
+}
+
+// Testimonials
+const testimonials = [
+  { name: 'Rohan Kadam', loc: 'Mapusa, Goa', rating: 5, text: 'Faiz is genuinely talented. Best fade I\'ve ever gotten in Goa. The salon looks amazing and the service is top-notch.' },
+  { name: 'Akshay Sawant', loc: 'Panjim, Goa', rating: 5, text: 'Finally a proper salon in Mapusa! Clean, professional, and they actually listen to what you want. Love the ambience.' },
+  { name: 'Siddharth Naik', loc: 'Mapusa', rating: 5, text: 'Got a keratin treatment here and the results were incredible. Faiz really knows his craft. Highly recommend!' },
+  { name: 'Pratham D\'Souza', loc: 'Calangute', rating: 5, text: 'The beard shaping here is on another level. Came in looking messy, left looking sharp. Won\'t go anywhere else.' },
+  { name: 'Vikrant Chari', loc: 'Panaji', rating: 5, text: 'Absolutely loved the experience. The interior is stunning, the staff is professional, and the haircut was perfect.' },
+  { name: 'Nikhil Borkar', loc: 'Mapusa', rating: 5, text: 'HairCraft is the real deal. Premium quality at fair prices. Faiz has built something special here in Goa.' },
+];
+function buildTestimonials() {
+  const track = document.getElementById('testimonialsTrack');
+  const doubled = [...testimonials, ...testimonials];
+  track.innerHTML = doubled.map(t => `
+    <div class="testimonial-card">
+      <div class="stars">${'★'.repeat(t.rating)}</div>
+      <p class="testimonial-text">"${t.text}"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">${t.name[0]}</div>
+        <div>
+          <div class="author-name">${t.name}</div>
+          <div class="author-loc">${t.loc}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+buildTestimonials();
+
+// Booking
+let currentStep = 1;
+function nextStep(n) {
+  document.getElementById('panel' + currentStep).classList.remove('active');
+  document.getElementById('step' + currentStep).classList.remove('active');
+  document.getElementById('step' + currentStep).classList.add('done');
+  currentStep = n;
+  if (n <= 4) {
+    document.getElementById('panel' + n).classList.add('active');
+    document.getElementById('step' + n).classList.add('active');
+    document.getElementById('step' + n).classList.remove('done');
+  }
+}
+let selectedStaffName = '';
+function selectStaff(el) {
+  document.querySelectorAll('.staff-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedStaffName = el.querySelector('.staff-name').textContent;
+}
+
+function confirmBooking() {
+  const name = document.getElementById('clientName').value.trim();
+  const phone = document.getElementById('clientPhone').value.trim();
+  const errBox = document.getElementById('bookingError');
+
+  if (!name || !phone) {
+    errBox.style.display = 'block';
+    return;
+  }
+  errBox.style.display = 'none';
+
+  const service = document.getElementById('bookService').value || 'Not selected';
+  const date = document.getElementById('bookDate').value || 'Not selected';
+  const selectedSlot = document.querySelector('.slot.selected');
+  const time = selectedSlot ? selectedSlot.textContent : 'Not selected';
+  const staff = selectedStaffName || 'Any available';
+  const notes = document.getElementById('clientNotes').value.trim();
+
+  // Format date nicely
+  let formattedDate = date;
+  if (date && date !== 'Not selected') {
+    const d = new Date(date);
+    formattedDate = d.toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  const message =
+    `✂ *New Appointment – HairCraft Salon*\n\n` +
+    `👤 *Client:* ${name}\n` +
+    `📱 *Phone:* ${phone}\n` +
+    `💈 *Service:* ${service}\n` +
+    `👨‍🎨 *Haircrafter:* ${staff}\n` +
+    `📅 *Date:* ${formattedDate}\n` +
+    `🕐 *Time:* ${time}\n` +
+    (notes ? `📝 *Notes:* ${notes}\n` : '') +
+    `\n_Sent via HairCraft Salon website_`;
+
+  const waURL = `https://wa.me/919923826474?text=${encodeURIComponent(message)}`;
+
+  // Update the fallback link
+  document.getElementById('waConfirmLink').href = waURL;
+
+  // Show confirmation panel
+  document.getElementById('panel4').classList.remove('active');
+  document.getElementById('panelConfirm').classList.add('active');
+
+  // Auto-open WhatsApp
+  window.open(waURL, '_blank');
+}
+function resetBooking() {
+  ['panel1','panel2','panel3','panel4','panelConfirm'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  [1,2,3,4].forEach(i => {
+    const s = document.getElementById('step' + i);
+    s.classList.remove('active', 'done');
+  });
+  currentStep = 1;
+  document.getElementById('panel1').classList.add('active');
+  document.getElementById('step1').classList.add('active');
+}
+
+// Date min
+const dateInput = document.getElementById('bookDate');
+if (dateInput) {
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.min = today;
+  dateInput.value = today;
+  renderSlots();
+  dateInput.addEventListener('change', renderSlots);
+}
+function renderSlots() {
+  const times = ['10:00','10:30','11:00','11:30','12:00','13:00','14:00','14:30','15:00','16:00','17:00','18:00'];
+  const unavail = [2, 5, 8];
+  document.getElementById('slotsGrid').innerHTML = times.map((t,i) => `
+    <div class="slot${unavail.includes(i) ? ' unavailable' : ''}" onclick="if(!this.classList.contains('unavailable')){document.querySelectorAll('.slot').forEach(s=>s.classList.remove('selected'));this.classList.add('selected')}">${t}</div>
+  `).join('');
+}
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+// Smooth anchor
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
